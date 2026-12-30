@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rana Flex House – Testing Checklist</title>
+<meta name="claude:search" content="Interactive testing checklist for a CTP and Flex billing system. Each test has Pass and Fail buttons and a notes box, with a progress bar and a button that copies all results as text. Looks like a simple QA tracker or to-do list.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f4fb;--card:#fff;--tx:#1e1a2e;--mut:#6b6580;--line:#e5e0f0;--ac:#6d3fd8;--ok:#1a8f4c;--okbg:#e3f6ea;--bad:#d4262c;--badbg:#fde8e8;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14111f;--card:#1e1a2e;--tx:#efeaff;--mut:#a39cbd;--line:#322c47;--ac:#a98bff;--ok:#4fd98a;--okbg:#12301f;--bad:#ff7478;--badbg:#3a1618;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14111f;--card:#1e1a2e;--tx:#efeaff;--mut:#a39cbd;--line:#322c47;--ac:#a98bff;--ok:#4fd98a;--okbg:#12301f;--bad:#ff7478;--badbg:#3a1618;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:6px 0 2px}.sub{color:var(--mut);margin:0 0 12px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}.bar .p{background:var(--ok)}.bar .f{background:var(--bad)}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:14px}
+.stats b{font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button{font:inherit;cursor:pointer;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--tx);padding:8px 14px}
+button.main{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:14px 0;overflow:hidden}
+.sec>h2{margin:0;padding:12px 14px;font-size:16px;display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line)}
+.sec>h2 span{color:var(--mut);font-weight:400;font-size:13px}
+.it{padding:12px 14px;border-bottom:1px solid var(--line)}.it:last-child{border-bottom:0}
+.it.pass{background:var(--okbg)}.it.fail{background:var(--badbg)}
+.q{font-weight:600}.how{color:var(--mut);font-size:14px;margin:2px 0 8px}
+.how code{background:var(--line);padding:1px 5px;border-radius:5px;font-size:13px}
+.btns{display:flex;gap:8px}
+.btns button{min-width:84px}
+.btns button.on-p{background:var(--ok);border-color:var(--ok);color:#fff;font-weight:700}
+.btns button.on-f{background:var(--bad);border-color:var(--bad);color:#fff;font-weight:700}
+textarea{width:100%;margin-top:8px;font:inherit;border-radius:9px;border:1px solid var(--bad);background:var(--card);color:var(--tx);padding:8px;min-height:60px}
+.warn{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ac);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
+#out{width:100%;min-height:160px;margin-top:10px;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Testing checklist</h1>
+  <p class="sub">Rana Flex House – CTP &amp; Flex Billing. Har test ke baad Pass ya Fail dabayein. Fail par likh dein kya hua.</p>
+  <div class="warn"><b>Pehle:</b> <code>index.html</code>, <code>data.js</code>, <code>config.js</code> ek hi folder mein rakh kar <code>index.html</code> browser mein kholein. Test ka sab data naam mein <b>TEST</b> rakhein. Login: <code>ranaiftikhar</code> / <code>apples351</code></div>
+  <div class="top">
+    <div class="bar"><i class="p" id="bp"></i><i class="f" id="bf"></i></div>
+    <div class="stats"><span>Pass: <b id="sp">0</b></span><span>Fail: <b id="sf">0</b></span><span>Baqi: <b id="sr">0</b></span><span id="pc"></span></div>
+    <div class="row"><button class="main" id="copy">Copy results</button><button id="reset">Sab clear karein</button><button id="theme">Dark / Light</button></div>
+  </div>
+  <div id="list"></div>
+  <div class="sec"><h2>Aakhri result <span>Yeh text mujhe paste kar dein</span></h2><div class="it"><textarea id="out" readonly placeholder="Copy results dabane par yahan result aayega"></textarea></div></div>
+</div>
+<script>
+var DATA=[
+{t:"1. Login",i:[
+ ["Galat password","Username ranaiftikhar, password galat likh kar Login dabayein.","Error aana chahiye: Wrong username or password"],
+ ["Owner login","ranaiftikhar / apples351 se login.","Dashboard khulna chahiye, upar Owner likha ho"],
+ ["Refresh par login rehna","Page refresh (F5) karein.","Dobara login nahi mangna chahiye"],
+ ["Logout aur dobara login","Logout dabayein, phir dobara login.","Login screen aaye, phir login ho jaye"]]},
+{t:"2. Stock",i:[
+ ["Protected page","Stock par click karein.","Secret password mangna chahiye. 12345678910 dalein, galat dalne par error aaye"],
+ ["CTP stock add","450x370, supplier TEST, qty 10, save.","Stock mein 10 plates dikhein, history mein entry ho"],
+ ["Flex stock add","China, supplier TEST, width 5, length 10, rolls 2.","Total 100 sq ft dikhe"]]},
+{t:"3. Clients",i:[
+ ["Naya client","Naam TEST Ali, category CTP, opening balance 1000.","Client list mein dikhe"],
+ ["Client edit","TEST Ali ko edit karke phone number dalein.","Save ho aur list mein badal jaye"],
+ ["Client search","Search box mein TEST likhein.","Sirf TEST wale clients dikhein"]]},
+{t:"4. Bill Entry",i:[
+ ["CTP bill","TEST Ali, 450x370, qty 3, rate 500, Save.","Bill save ho. Stock 10 se 7 ho jaye"],
+ ["Flex bill","China, width 4, length 10, qty 1, rate 40.","Amount Rs. 1,600. Flex stock 100 se 60"],
+ ["Multiple rows","Ek hi bar mein 2 rows (CTP + Flex) save karein.","Dono save hon, stock dono ka kam ho"],
+ ["Zyada stock","450x370 ke 50 plates ka bill banayein.","Not enough stock ka error aaye, bill save na ho"],
+ ["Double click","Save ko tez tez 2 baar dabayein.","Sirf aik bill bane"]]},
+{t:"5. Payment aur Invoice",i:[
+ ["Payment add","Weekly Bills mein TEST Ali ko Rs. 500 payment dein.","Outstanding kam ho, payment history mein dikhe"],
+ ["Invoice dekhna","TEST Ali ka weekly invoice kholein.","Previous balance, current bill, payment, remaining sahi hon"],
+ ["Print","Invoice par Print dabayein.","Invoice sahi print preview mein aaye"],
+ ["PDF download","Download PDF dabayein.","PDF download ho, sahi nazar aaye"],
+ ["Share","Share dabayein (WhatsApp ya image).","Invoice client ko share ho sake"],
+ ["Dobara invoice","Wohi invoice dobara generate karein.","Payment ya bill dobara nahi barhe, invoice number wohi rahe"]]},
+{t:"6. Delete aur Restore",i:[
+ ["Bill delete","Test CTP bill delete karein (secret password dein).","Stock wapas 10 ho jaye, outstanding kam ho"],
+ ["Client delete (history ke saath)","Jis client ki payment ho use delete karein.","Delete na ho, history protected message aaye"]]},
+{t:"7. Data permanent hai?",i:[
+ ["Refresh ke baad","Page refresh karein.","Saara data wahi rahe"],
+ ["Doosra browser","Incognito ya doosre browser mein login karein.","Wahi data nazar aaye"]]},
+{t:"8. Accountant (Staff)",i:[
+ ["Staff login","Logout karke accountant / hellodata se login.","Login ho jaye"],
+ ["Bill aur client add","Ek TEST client aur TEST bill add karein.","Dono ban jayein"],
+ ["Delete block","Koi bill delete karne ki koshish karein.","Owner password mange ya delete na ho"],
+ ["Salaries band","Salaries & Bills kholne ki koshish karein.","Staff ko data nazar na aaye ya access na mile"]]},
+{t:"9. Salaries aur Bills (Owner)",i:[
+ ["Employee add","Owner se login, naya employee TEST Emp, salary 30000.","List mein dikhe"],
+ ["Salary save","Us employee ki salary Paid mark karein.","Save ho aur paid dikhe"],
+ ["Business bill","Electricity bill Rs. 5000 add karein, Mark paid karein.","Save ho aur status badle"]]},
+{t:"10. Users aur Password",i:[
+ ["Naya user","Settings, Add user: naam TEST User, username testuser, password test123, role Staff.","User ban jaye"],
+ ["Naye user se login","testuser / test123 se login.","Login ho jaye"],
+ ["User disable","Owner se testuser ko Disable karein, phir uske login ki koshish.","Login block ho"],
+ ["Password reset","Owner se testuser ka password reset karein.","Naya password chale, purana na chale"]]},
+{t:"11. Dashboard aur Reports",i:[
+ ["Dashboard cards","Dashboard dekhein.","CTP stock, Flex stock, clients, billing, outstanding sahi hon"],
+ ["Reports","Reports page kholein.","Khule aur numbers sahi hon"]]},
+{t:"12. Design aur Mobile",i:[
+ ["Dark / Light mode","Theme badal kar dekhein.","Dono mein design theek ho"],
+ ["Rang badlein","Color theme badlein.","Rang badal jaye"],
+ ["Mobile","Phone par ya browser chhota karke dekhein.","Sab theek nazar aaye"]]},
+{t:"13. Console errors",i:[
+ ["Koi laal error nahi","Chrome mein F12, Console tab, app ke pages chalayein.","Koi laal error nahi aana chahiye"]]}
+];
+var KEY="rfh_test_v1",S={};try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var total=0;DATA.forEach(function(s){total+=s.i.length});
+function render(){
+ var h="";
+ DATA.forEach(function(s,si){
+  var done=0;s.i.forEach(function(_,ii){if(S[si+"-"+ii]&&S[si+"-"+ii].r)done++});
+  h+='<div class="sec"><h2>'+esc(s.t)+'<span>'+done+'/'+s.i.length+'</span></h2>';
+  s.i.forEach(function(it,ii){
+   var k=si+"-"+ii,st=S[k]||{},c=st.r==="p"?"pass":st.r==="f"?"fail":"";
+   h+='<div class="it '+c+'"><div class="q">'+esc(it[0])+'</div><div class="how">'+esc(it[1])+' <b>→ '+esc(it[2])+'</b></div>'+
+   '<div class="btns"><button data-k="'+k+'" data-r="p" class="'+(st.r==="p"?"on-p":"")+'">✓ Pass</button><button data-k="'+k+'" data-r="f" class="'+(st.r==="f"?"on-f":"")+'">✗ Fail</button></div>'+
+   (st.r==="f"?'<textarea data-n="'+k+'" placeholder="Kya hua? Error ka message ya kya nazar aaya likhein">'+esc(st.n||"")+'</textarea>':'')+'</div>';
+  });
+  h+='</div>';
+ });
+ document.getElementById("list").innerHTML=h;stats();
+}
+function stats(){
+ var p=0,f=0;Object.keys(S).forEach(function(k){if(S[k].r==="p")p++;if(S[k].r==="f")f++});
+ var r=total-p-f;
+ document.getElementById("sp").textContent=p;document.getElementById("sf").textContent=f;document.getElementById("sr").textContent=r;
+ document.getElementById("bp").style.width=(p/total*100)+"%";document.getElementById("bf").style.width=(f/total*100)+"%";
+ document.getElementById("pc").textContent=Math.round((p+f)/total*100)+"% complete";
+}
+document.getElementById("list").addEventListener("click",function(e){
+ var b=e.target.closest("button[data-k]");if(!b)return;
+ var k=b.getAttribute("data-k"),r=b.getAttribute("data-r");
+ S[k]=S[k]||{};S[k].r=(S[k].r===r)?"":r;save();
+ var y=window.scrollY;render();window.scrollTo(0,y);
+});
+document.getElementById("list").addEventListener("input",function(e){
+ var k=e.target.getAttribute("data-n");if(!k)return;S[k]=S[k]||{};S[k].n=e.target.value;save();
+});
+document.getElementById("copy").addEventListener("click",function(){
+ var L=["TEST RESULTS - Rana Flex House"],p=0,f=0,fails=[],pend=[];
+ DATA.forEach(function(s,si){L.push("");L.push(s.t);
+  s.i.forEach(function(it,ii){var st=S[si+"-"+ii]||{},m=st.r==="p"?"PASS":st.r==="f"?"FAIL":"NOT TESTED";
+   if(st.r==="p")p++;else if(st.r==="f"){f++;fails.push(it[0])}else pend.push(it[0]);
+   L.push("["+m+"] "+it[0]+(st.r==="f"&&st.n?" - "+st.n:""));});});
+ L.splice(1,0,"Pass: "+p+" | Fail: "+f+" | Not tested: "+pend.length+" (total "+total+")");
+ var t=L.join("\n"),o=document.getElementById("out");o.value=t;o.scrollIntoView({behavior:"smooth",block:"center"});
+ try{navigator.clipboard.writeText(t).then(function(){document.getElementById("copy").textContent="Copied ✓";setTimeout(function(){document.getElementById("copy").textContent="Copy results"},1800)},function(){o.select()})}catch(e){o.select()}
+});
+document.getElementById("reset").addEventListener("click",function(){
+ if(this.dataset.s!=="1"){this.dataset.s="1";this.textContent="Pakka? Dobara dabayein";var b=this;setTimeout(function(){b.dataset.s="";b.textContent="Sab clear karein"},3000);return}
+ S={};save();render();document.getElementById("out").value="";this.dataset.s="";this.textContent="Sab clear karein";
+});
+document.getElementById("theme").addEventListener("click",function(){
+ var d=document.documentElement,dark=d.getAttribute("data-theme")==="dark"||(!d.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);
+ d.setAttribute("data-theme",dark?"light":"dark");
+});
+render();
+</script>
+</body>
+</html>
